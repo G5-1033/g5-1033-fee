@@ -1,0 +1,68 @@
+In our class, we created three different web applications using HTML, CSS, JavaScript, React, 
+APIs, Supabase, and other technologies. Each application helped us understand different concepts 
+of frontend and backend development.
+
+------------------------------------------------------------------------------------------------
+
+1. Movie Application
+
+What is the app?
+We created a Movie App that displays movies using the TMDB(The Movie Database) API. Users can 
+explore movies, view their details, and discover more movies through infinite scrolling.
+
+What I learned:
+- API integration to fetch movie data.
+- Pagination and infinite scrolling to load more movies.
+- React components and state management.
+- Handling loading states and dynamic data.
+
+Utilization (Why is it used?):
+It is used to browse and explore movies easily. Infinite scrolling provides a smooth experience by 
+automatically loading more movies without refreshing the page.
+
+--------------------------------------------------------------------------------------------------
+
+2. Student Management Application
+
+What is the app?
+We created a Student Management App where users can add, view, and delete student records. It helps 
+manage student information digitally.
+
+What I learned:
+- CRUD operations (Create, Read, Update, Delete).
+- Supabase database integration.
+- Routing to navigate between pages.
+- Global state management to share student data.
+- Notifications for success and error messages.
+
+Utilization (Why is it used?):
+It is used by schools and colleges to maintain student records digitally. It saves time, reduces 
+paperwork, and makes managing student information easier.
+
+--------------------------------------------------------------------------------------------------
+
+3. Notes Management Application
+
+What is the app?
+We created a Notes Management App where users can create, view, update, and delete notes. It helps 
+users organize and store important information.
+
+What I learned:
+- Zustand for global state management.
+- Supabase for storing and managing notes.
+- API integration for database operations.
+- CRUD operations.
+- Notifications to display success and error messages.
+
+Utilization (Why is it used?):
+It is used to store and organize personal notes digitally. Users can easily save important 
+information, update existing notes, and delete unnecessary notes.
+
+-------------------------------------------------------------------------------------------------
+
+Overall Conclusion:
+These three applications helped me understand practical React development, frontend-backend 
+integration, API handling, database management, routing, and global state management. They improved 
+my coding skills and taught me how to build real-world applications.
+
+
