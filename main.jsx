@@ -1,39 +1,11 @@
 
-import {lazy,StrictMode,Suspense} from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter as Router,Routes,Route} from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
 import "./index.css";
-import {AuthSessionInitializer} from "./session";
-import{SignIn} from "./SignIn";
-import{SignUp} from "./SignUp";
 
-const Home =lazy(()=>import("./Home"));
-const Students=lazy(()=>import("./App.jsx"));
-import{Protected} from "./Protected";
-import {App} from "./App.jsx";
-createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <Router>
-            <AuthSessionInitializer/>
-            <ToastContainer
-            position="top-left"
-            theme="colored"
-            hideProgressBar={true}
-            autoClose={2500}
-            />
-            <Suspense fallback={<p>Loading...</p>}>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/signin" element={<SignIn/>}/>
-                <Route path="/signup" element={<SignUp/>}/>
-                <Route element={<Protected/>}>
-                <Route path="/dashboard" element={<App/>}/>
-                </Route>
-                <Route path="/logout" element={<Home/>}/>
-            </Routes>
-            </Suspense>
-        </Router>
-    </StrictMode>,
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
 );

@@ -1,50 +1,159 @@
-import { useState } from "react";
-import { Card } from "./Card";
 
-export function App() {
-  const [darkMode, setDarkMode] = useState(false);
+import { useState, useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink,
+  Outlet,
+  Navigate
+} from "react-router-dom";
 
-  const appStyle = {
-    backgroundColor: darkMode ? "black" : "white",
-    color: darkMode ? "white" : "black",
-    minHeight: "100dvh",
-    transition: "all ease 0.3s",
+import "./App.css";
+
+// Navigation Bar
+function Navbar({ username, setUsername }) {
+  const handleLogin = () => {
+    const name = prompt("Enter your name:");
+
+    if (name && name.trim() !== "") {
+      localStorage.setItem("username", name.trim());
+      setUsername(name.trim());
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("username");
+    setUsername("");
   };
 
   return (
-    <div style={appStyle}>
-      <nav className="bh5 bg50 p2 fxc jsb">
-        <h1>&#9812;</h1>
+    <nav className="navbar">
 
-        <div>
-          <input
-            type="text"
-            placeholder="search for..."
-            className="p2 br3"
-          />
-        </div>
+      <div className="logo">
+        {"\u{1F310}"} MyWebsite
+      </div>
 
-        <div className="fxc">
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="bg51"
-          >
-            {darkMode ? "light" : "dark"}
-          </button>
-          Logout
-        </div>
-      </nav>
+      <div className="nav-links">
+        <NavLink to="/">Page 1</NavLink>
+        <NavLink to="/page2">Page 2</NavLink>
+        <NavLink to="/page3">Page 3</NavLink>
+      </div>
 
-      <section className="h95 fx" style={{ gap: "0" }}>
-        <aside className="bg71 p2 w15">Sidebar</aside>
+      <div className="auth">
+        {username ? (
+          <>
+            <span>Hi, {username}</span>
+            <button onClick={handleLogout}>Logout</button>
+          </>
+        ) : (
+          <button onClick={handleLogin}>Login</button>
+        )}
+      </div>
 
-        <main className="p2 w100 fxc">
-          <Card
-            name={"Naam nahi kaam dekho"}
-            darkMode={darkMode}
-          />
-        </main>
-      </section>
+    </nav>
+  );
+}
+
+// Page 1
+function Home() {
+  return (
+    <div className="page home">
+      <h1>This is Home Page</h1>
+      <p>Welcome to my website!</p>
     </div>
   );
 }
+
+// Page 2 Layout
+function PageTwo() {
+  return (
+    <div className="page-two">
+
+      <aside className="sidebar">
+        <h2>Sidebar</h2>
+
+        <NavLink to="/page2/link1">
+          Link 1
+        </NavLink>
+
+        <NavLink to="/page2/link2">
+          Link 2
+        </NavLink>
+      </aside>
+
+      <div className="display-screen">
+        <Outlet />
+      </div>
+
+    </div>
+  );
+}
+
+// Link 1 Display
+function LinkOne() {
+  return (
+    <div>
+      <h1>Link 1</h1>
+      <p>This is the first display screen.</p>
+    </div>
+  );
+}
+
+// Link 2 Display
+function LinkTwo() {
+  return (
+    <div>
+      <h1>Link 2</h1>
+      <p>This is the second display screen.</p>
+    </div>
+  );
+}
+
+// Page 3 - Error 404
+function ErrorPage() {
+  return (
+    <div className="page error-page">
+      <h1>404</h1>
+      <h2>Page Not Found!</h2>
+      <p>Sorry, the page you are looking for does not exist.</p>
+      <NavLink to="/">Go to Home</NavLink>
+    </div>
+  );
+}
+
+// Main App
+function App() {
+  const [username, setUsername] = useState(
+    localStorage.getItem("username") || ""
+  );
+
+  return (
+    <BrowserRouter>
+
+      <Navbar
+        username={username}
+        setUsername={setUsername}
+      />
+
+      <Routes>
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/page2" element={<PageTwo />}>
+          <Route index element={<Navigate to="link1" replace />} />
+          <Route path="link1" element={<LinkOne />} />
+          <Route path="link2" element={<LinkTwo />} />
+        </Route>
+
+        <Route path="/page3" element={<ErrorPage />} />
+
+        <Route path="*" element={<ErrorPage />} />
+
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
+export default App;
