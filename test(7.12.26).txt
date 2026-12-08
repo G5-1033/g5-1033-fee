@@ -1,0 +1,166 @@
+1) Files in notes app:
+
+1. App.jsx
+2. Home.jsx
+3. index.css
+4. main.jsx
+5. Notes.jsx
+6. Protected.jsx
+7. session.jsx
+8. SignIn.jsx
+9. SignUp.jsx
+10. Students.jsx
+11. supabaseClient.js
+12. useAuthStore.js
+13. useNotesStore.js
+14. useStudentStore.js
+15. images/
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+2) Need of these files:
+
+src/images/
+Stores images used in the application.
+
+App.jsx
+Main application file. Usually contains routing and connects all pages.
+
+Home.jsx
+Home page displayed to the user after opening the application.
+
+index.css
+Contains global CSS styling such as fonts, colours, margins and layouts.
+
+main.jsx
+Entry point of React. Renders App.jsx into the HTML root element.
+
+Notes.jsx
+Handles the Notes page where users can create, view, update and delete notes.
+
+Protected.jsx
+Protects pages from unauthorized access. Checks whether the user is logged in.
+
+session.jsx
+Likely handles or manages the user's login session. Exact functionality depends on its code.
+
+SignIn.jsx
+Contains the login form for existing users.
+
+SignUp.jsx
+Contains the registration form for new users.
+
+Students.jsx
+Handles the student management page, such as displaying and managing student records.
+
+supabaseClient.js
+Creates and exports the connection between the React application and Supabase.
+
+useAuthStore.js
+Zustand store for managing authentication information and user login state.
+
+useNotesStore.js
+Zustand store for managing notes data and notes-related operations.
+
+useStudentStore.js
+Zustand store for managing student data and student-related operations.
+
+
+-----------------------------------------------------------------------------------------------------------
+
+
+3) What is written in each file:
+
+1. App.jsx – Main application file
+- Connects different pages of the application.
+- Usually contains React Router configuration.
+- Defines routes for Home, Notes, Students, SignIn and SignUp.
+- Connects Protected.jsx to restricted pages.
+Need: It controls which page should be displayed when the user visits a particular URL.
+
+2. main.jsx – Entry point
+- Imports App.jsx.
+- Imports global CSS.
+- Uses ReactDOM to render the application.
+- Starts the React application.
+Need: Without main.jsx, React does not know where to start rendering the application.
+
+3. supabaseClient.js – Backend connection
+- Imports the Supabase library.
+- Uses the Supabase project URL and API key.
+- Creates the Supabase client.
+- Exports the client for use in other files.
+Need: It connects the frontend with Supabase so that we can store and retrieve information from the database.
+
+4. useAuthStore.js – Authentication state
+- Uses Zustand for global state management.
+- Manages user authentication information.
+- Handles login/logout-related state.
+- May store the current user and session information.
+Need: It allows different components to access authentication information without passing props repeatedly.
+
+5. useNotesStore.js – Notes management
+Important
+- Uses Zustand to manage notes data.
+- Contains functions for adding notes.
+- Contains functions for fetching notes.
+- Contains functions for updating and deleting notes.
+- Communicates with Supabase to perform database operations.
+Need: It manages the notes data globally and keeps different components updated.
+
+6. useStudentStore.js – Student management
+- Uses Zustand to manage student information.
+- Contains functions for adding students.
+- Fetches student records.
+- Deletes or updates student information.
+- Communicates with Supabase.
+Need: It helps manage student records without writing the same state management logic in multiple components.
+
+7. Protected.jsx – Protected routes
+- Checks whether a user is authenticated.
+- Allows logged-in users to access protected pages.
+- Redirects unauthenticated users to the login page.
+Need: It prevents users from accessing restricted pages without logging in.
+
+8. SignIn.jsx and SignUp.jsx
+File	Purpose
+SignIn.jsx	Allows existing users to log in.
+SignUp.jsx	Allows new users to register.
+Both may communicate with Supabase authentication.
+
+9. Notes.jsx and Students.jsx
+File	Purpose
+Notes.jsx	Displays and manages notes.
+Students.jsx	Displays and manages student records.
+These files handle the user interface and interact with their respective Zustand stores.
+
+10. Home.jsx, index.css, images and session.jsx
+- Home.jsx: Displays the home page of the application.
+- index.css: Provides styling for the application.
+- images: Stores images used in the UI.
+- session.jsx: Its exact purpose needs to be checked from the code; its name suggests session-related 
+functionality.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+
+4) System Flow of Notes Management Application:
+
+The application starts from main.jsx, which renders App.jsx and manages routing. Users can register or log in 
+through SignUp.jsx and SignIn.jsx. Authentication is managed using useAuthStore.js and Supabase.
+
+Protected.jsx checks user authentication before allowing access to protected pages. Users can then manage notes 
+through Notes.jsx and student records through Students.jsx.
+
+useNotesStore.js and useStudentStore.js manage data using Zustand and communicate with Supabase through 
+supabaseClient.js. Finally, the updated data is displayed on the screen.
+
+In short: The flow is React application -> Routing -> Authentication -> Protected Pages -> Zustand Store -> 
+Supabase Database -> Updated User Interface.
+
+
+--------------------------------------------------------------------------------------------------------------
+
