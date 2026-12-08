@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+
+/* Navbar */
+
+.navbar {
+    height: 70px;
+    background: #252b48;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a.active {
+    color: #8ea7ff;
+    border-bottom: 2px solid #8ea7ff;
+    padding-bottom: 5px;
+}
+
+
+/* Login and Logout */
+
+.auth {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth button {
+    background: #6579e8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth button:hover {
+    background: #4b5fca;
+}
+
+
+/* Common Pages */
+
+.page {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+}
+
+.home h1 {
+    color: #354b9b;
+    font-size: 40px;
+}
+
+
+/* Page 2 */
+
+.page-two {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 240px;
+    background: #303958;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 10px;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #6579e8;
+}
+
+.display-screen {
+    flex: 1;
+    margin: 30px;
+    background: white;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 2px 10px #00000012;
+}
+
+.display-screen h1 {
+    color: #354b9b;
+    margin-bottom: 15px;
+}
+
+
+/* Error Page */
+
+.error-page h1 {
+    font-size: 100px;
+    color: #e05252;
+}
+
+.error-page h2 {
+    font-size: 30px;
+}
+
+.error-page a {
+    background: #6579e8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .navbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+    .page-two {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .display-screen {
+        margin: 15px;
+    }
+}
